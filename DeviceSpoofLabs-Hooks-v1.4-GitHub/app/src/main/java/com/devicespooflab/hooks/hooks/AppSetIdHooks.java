@@ -430,7 +430,7 @@ public class AppSetIdHooks {
         try {
             return Proxy.newProxyInstance(cb.getClass().getClassLoader(), ifaces, new InvocationHandler() { // from class: com.devicespooflab.hooks.hooks.AppSetIdHooks$$ExternalSyntheticLambda0
                 @Override // java.lang.reflect.InvocationHandler
-                public final Object invoke(Object obj, Method method, Object[] objArr) {
+                public final Object invoke(Object obj, Method method, Object[] objArr) throws Throwable {
                     return AppSetIdHooks.lambda$wrapCallback$0(cb, obj, method, objArr);
                 }
             });
