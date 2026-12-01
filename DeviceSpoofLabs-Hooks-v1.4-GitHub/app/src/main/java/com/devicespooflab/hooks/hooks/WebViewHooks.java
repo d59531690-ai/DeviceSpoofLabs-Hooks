@@ -113,6 +113,14 @@ public class WebViewHooks {
         }
     }
 
+    private static boolean isVerboseLoggingEnabledSafe() {
+        try {
+            return ConfigManager.isVerboseLoggingEnabled();
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     /* JADX INFO: Access modifiers changed from: private */
     public static String spoofUserAgent(String real) throws IllegalAccessException, NoSuchMethodException, InstantiationException, ClassNotFoundException, IOException, InvocationTargetException {
         String configured = ConfigManager.getWebViewUserAgent();
@@ -169,9 +177,16 @@ public class WebViewHooks {
                         protected void beforeHookedMethod(XC_MethodHook.MethodHookParam param) {
                             String spoofed;
                             String ua = (String) param.args[0];
-                            if ((ua == null || ua.isEmpty()) && (spoofed = WebViewHooks.spoofUserAgent(WebViewHooks.sRealDefaultUserAgent)) != null) {
-                                param.args[0] = spoofed;
-                            }
+                            if (ua == null || ua.isEmpty()) {
+    try {
+        spoofed = WebViewHooks.spoofUserAgent(WebViewHooks.sRealDefaultUserAgent);
+        if (spoofed != null) {
+            param.args[0] = spoofed;
+        }
+    } catch (Throwable t) {
+        logFail("WebSettings user-agent spoof", t);
+    }
+}
                         }
                     });
                     return;
@@ -218,13 +233,20 @@ public class WebViewHooks {
         }
         SupportLibrary lib = SupportLibrary.get();
         boolean nativeHints = (lib == null || settings == null || !lib.setClientHints(settings)) ? false : true;
-        boolean documentStart = lib != null && lib.addDocumentStartScript(webView, buildScript(nativeHints, false));
+        boolean documentStart = false;
+        if (lib != null) {
+            try {
+                documentStart = lib.addDocumentStartScript(webView, buildScript(nativeHints, false));
+            } catch (Throwable t) {
+                logFail("WebView document-start script", t);
+            }
+        }
         if (!documentStart) {
             installLegacyInjection();
             sLegacyInjected.add(webView);
             webView.setWebViewClient(new SpoofingWebViewClient(null));
         }
-        if (ConfigManager.isVerboseLoggingEnabled()) {
+        if (isVerboseLoggingEnabledSafe()) {
             XposedBridge.log("DeviceSpoofLab-WebView: WebView set up (client hints " + (nativeHints ? "native" : "script") + ", script at " + (documentStart ? "document start" : "page start") + ")");
         }
         scheduleTimeZonePush();
@@ -266,7 +288,7 @@ public class WebViewHooks {
                         sInstance = new SupportLibrary(loader, factory, features);
                     } catch (Throwable t) {
                         sUnavailable = true;
-                        if (ConfigManager.isVerboseLoggingEnabled()) {
+                        if (isVerboseLoggingEnabledSafe()) {
                             XposedBridge.log("DeviceSpoofLab-WebView: no WebView support library: " + t);
                         }
                     }
@@ -380,7 +402,7 @@ public class WebViewHooks {
                             WebViewHooks.hookTimeZoneReceiverClass(receiver.getClass());
                             WeakReference unused = WebViewHooks.sTimeZoneReceiver = new WeakReference(receiver);
                             WeakReference unused2 = WebViewHooks.sTimeZoneContext = new WeakReference(context);
-                            if (ConfigManager.isVerboseLoggingEnabled()) {
+                            if (isVerboseLoggingEnabledSafe()) {
                                 XposedBridge.log("DeviceSpoofLab-WebView: time zone receiver found: " + receiver.getClass().getName());
                             }
                             WebViewHooks.scheduleTimeZonePush();
