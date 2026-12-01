@@ -174,7 +174,13 @@ public class AdvertisingIdHooks {
         if (wrapper == null || wrapper.mRemote != service) {
             wrapper = new AdIdBinder(service);
             sAdIdBinder = new WeakReference<>(wrapper);
-            if (ConfigManager.isVerboseLoggingEnabled()) {
+            boolean verbose = false;
+            try {
+                verbose = ConfigManager.isVerboseLoggingEnabled();
+            } catch (Exception e) {
+                XposedBridge.log("DeviceSpoofLab-GAID: verbose setting failed: " + e.getMessage());
+            }
+            if (verbose) {
                 XposedBridge.log("DeviceSpoofLab-GAID: wrapped adid service binder");
             }
         }
@@ -298,7 +304,13 @@ public class AdvertisingIdHooks {
         }
         XC_MethodHook watcher = watchForStub();
         sWatcherDeadlineNanos = System.nanoTime() + WATCHER_BUDGET_NANOS;
-        Class<?> baseDex = Class.forName("dalvik.system.BaseDexClassLoader");
+        Class<?> baseDex;
+        try {
+            baseDex = Class.forName("dalvik.system.BaseDexClassLoader");
+        } catch (ClassNotFoundException e) {
+            XposedBridge.log("DeviceSpoofLab-GAID: BaseDexClassLoader not found: " + e.getMessage());
+            return;
+        }
         XC_MethodHook.Unhook u = XposedHelpers.findAndHookMethod(baseDex, "findClass", new Object[]{String.class, watcher});
         synchronized (sWatcherUnhooks) {
             try {
