@@ -139,7 +139,7 @@ public class BuildHooks {
         setStringArrayField(versionClass, "ACTIVE_CODENAMES", new String[0]);
     }
 
-    private static void spoofAbiFields(Class<?> buildClass) {
+    private static void spoofAbiFields(Class<?> buildClass) throws IllegalAccessException, NoSuchMethodException, InstantiationException, ClassNotFoundException, IOException, InvocationTargetException {
         if (ConfigManager.isAbiSpoofSuppressed()) {
             return;
         }
@@ -160,7 +160,7 @@ public class BuildHooks {
     }
 
     private static int sdkIntFull(int sdk) throws IllegalAccessException, NoSuchMethodException, InstantiationException, ClassNotFoundException, IOException, InvocationTargetException {
-        String strSubstring;
+        String strSubstring = "";
         String full = prop("ro.build.version.sdk_full", "");
         int dot = full.indexOf(46);
         if (dot < 0) {
