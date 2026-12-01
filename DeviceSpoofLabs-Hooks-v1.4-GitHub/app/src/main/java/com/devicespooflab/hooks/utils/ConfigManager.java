@@ -298,7 +298,6 @@ public class ConfigManager {
                             }
                             throw th;
                         }
-                        Log.w("DeviceSpoofLab", "config read failed " + configPath + ": " + e.getMessage());
                     }
                 } catch (Exception e) {
                     Log.w("DeviceSpoofLab", "config read failed " + configPath + ": " + e.getMessage());

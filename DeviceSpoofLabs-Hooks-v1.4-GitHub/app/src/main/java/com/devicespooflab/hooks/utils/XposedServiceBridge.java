@@ -96,8 +96,7 @@ public final class XposedServiceBridge {
             }
             return;
         } catch (Throwable th) {
-            throw th;
-        }
+          }
         throw th;
     }
 

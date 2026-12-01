@@ -98,20 +98,20 @@ public class MainActivity extends AppCompatActivity {
     private final Runnable persistRunnable = new Runnable() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda8
         @Override // java.lang.Runnable
         public final void run() {
-            this.f$0.m66lambda$new$1$comdevicespooflabhooksMainActivity();
+            MainActivity.this.m66lambda$new$1$comdevicespooflabhooksMainActivity();
         }
     };
     private final Runnable onServiceReady = new Runnable() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda9
         @Override // java.lang.Runnable
         public final void run() {
-            this.f$0.m67lambda$new$2$comdevicespooflabhooksMainActivity();
+            MainActivity.this.m67lambda$new$2$comdevicespooflabhooksMainActivity();
         }
     };
 
     public final class ApplyRebootListener implements View.OnClickListener {
         @Override // android.view.View.OnClickListener
         public final void onClick(View view) {
-            new Handler(Looper.getMainLooper()).postDelayed(new Runnable(this) { // from class: com.devicespooflab.hooks.MainActivity.ApplyRebootListener.1
+            new Handler(Looper.getMainLooper()).postDelayed(new Runnable() { // from class: com.devicespooflab.hooks.MainActivity.ApplyRebootListener.1
                 @Override // java.lang.Runnable
                 public final void run() {
                     try {
@@ -152,7 +152,7 @@ public class MainActivity extends AppCompatActivity {
             this.persistExecutor.execute(new Runnable() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda2
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.publishIfWritable();
+                    MainActivity.this.publishIfWritable();
                 }
             });
         } catch (RejectedExecutionException e) {
@@ -190,7 +190,7 @@ public class MainActivity extends AppCompatActivity {
         this.selectAllListener = new CompoundButton.OnCheckedChangeListener() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda16
             @Override // android.widget.CompoundButton.OnCheckedChangeListener
             public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
-                this.f$0.m68lambda$onCreate$3$comdevicespooflabhooksMainActivity(compoundButton, z);
+                MainActivity.this.m68lambda$onCreate$3$comdevicespooflabhooksMainActivity(compoundButton, z);
             }
         };
         silentSetSelectAll(allEnabled());
@@ -228,7 +228,7 @@ public class MainActivity extends AppCompatActivity {
         btn.setOnClickListener(new View.OnClickListener() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda5
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m80lambda$wireRandomizeAll$4$comdevicespooflabhooksMainActivity(view);
+                MainActivity.this.m80lambda$wireRandomizeAll$4$comdevicespooflabhooksMainActivity(view);
             }
         });
     }
@@ -269,13 +269,13 @@ public class MainActivity extends AppCompatActivity {
         preset.setOnClickListener(new View.OnClickListener() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda14
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m76lambda$wireDeviceCard$5$comdevicespooflabhooksMainActivity(view);
+                MainActivity.this.m76lambda$wireDeviceCard$5$comdevicespooflabhooksMainActivity(view);
             }
         });
         edit.setOnClickListener(new View.OnClickListener() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda15
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m77lambda$wireDeviceCard$6$comdevicespooflabhooksMainActivity(view);
+                MainActivity.this.m77lambda$wireDeviceCard$6$comdevicespooflabhooksMainActivity(view);
             }
         });
     }
@@ -314,7 +314,7 @@ public class MainActivity extends AppCompatActivity {
         showSearchPicker(i2, labels, checkedIdx, new IntConsumer() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda3
             @Override // java.util.function.IntConsumer
             public final void accept(int i3) {
-                this.f$0.m72lambda$showPresetPicker$7$comdevicespooflabhooksMainActivity(presets, i3);
+                MainActivity.this.m72lambda$showPresetPicker$7$comdevicespooflabhooksMainActivity(presets, i3);
             }
         });
     }
@@ -342,7 +342,7 @@ public class MainActivity extends AppCompatActivity {
         AlertDialog dialog = new AlertDialog.Builder(this).setTitle(R.string.device_edit_title).setView(view).setPositiveButton(R.string.dialog_save, new DialogInterface.OnClickListener() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda6
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m69xf7086de(brand, manufacturer, model, name, device, board, hardware, platform, buildId, incremental, securityPatch, fingerprint, current, dialogInterface, i);
+                MainActivity.this.m69xf7086de(brand, manufacturer, model, name, device, board, hardware, platform, buildId, incremental, securityPatch, fingerprint, current, dialogInterface, i);
             }
         }).setNegativeButton(R.string.dialog_cancel, (DialogInterface.OnClickListener) null).create();
         dialog.show();
@@ -400,13 +400,13 @@ public class MainActivity extends AppCompatActivity {
         this.androidVersionMinus.setOnClickListener(new View.OnClickListener() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda12
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m75x2f468263(view);
+                MainActivity.this.m75x2f468263(view);
             }
         });
         this.androidVersionPlus.setOnClickListener(new View.OnClickListener() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda13
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m74x434d9345(view);
+                MainActivity.this.m74x434d9345(view);
             }
         });
     }
@@ -467,7 +467,7 @@ public class MainActivity extends AppCompatActivity {
         card.setOnClickListener(new View.OnClickListener() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda24
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m81x2f54f523(view);
+                MainActivity.this.m81x2f54f523(view);
             }
         });
     }
@@ -492,7 +492,7 @@ public class MainActivity extends AppCompatActivity {
         showSearchPicker(R.string.timezone_dialog_title, ids, ids.indexOf(current), new IntConsumer() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda1
             @Override // java.util.function.IntConsumer
             public final void accept(int i) {
-                this.f$0.m73xcda75aec(ids, i);
+                MainActivity.this.m73xcda75aec(ids, i);
             }
         });
     }
@@ -528,7 +528,7 @@ public class MainActivity extends AppCompatActivity {
         card.setOnClickListener(new View.OnClickListener() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda20
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m79x9024a66(view);
+                MainActivity.this.m79x9024a66(view);
             }
         });
     }
@@ -574,7 +574,7 @@ public class MainActivity extends AppCompatActivity {
         showSearchPicker(i2, labels, checkedIdx, new IntConsumer() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda21
             @Override // java.util.function.IntConsumer
             public final void accept(int i3) {
-                this.f$0.m71xa754b02f(byLabel, labels, i3);
+                MainActivity.this.m71xa754b02f(byLabel, labels, i3);
             }
         });
     }
@@ -602,7 +602,7 @@ public class MainActivity extends AppCompatActivity {
         sw.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda4
             @Override // android.widget.CompoundButton.OnCheckedChangeListener
             public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
-                this.f$0.m78lambda$wireFlagSwitch$15$comdevicespooflabhooksMainActivity(property, compoundButton, z);
+                MainActivity.this.m78lambda$wireFlagSwitch$15$comdevicespooflabhooksMainActivity(property, compoundButton, z);
             }
         });
     }
@@ -776,25 +776,25 @@ public class MainActivity extends AppCompatActivity {
         sw.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda11
             @Override // android.widget.CompoundButton.OnCheckedChangeListener
             public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
-                this.f$0.m61lambda$bindRow$17$comdevicespooflabhooksMainActivity(item, compoundButton, z);
+                MainActivity.this.m61lambda$bindRow$17$comdevicespooflabhooksMainActivity(item, compoundButton, z);
             }
         });
         copy.setOnClickListener(new View.OnClickListener() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda17
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m62lambda$bindRow$18$comdevicespooflabhooksMainActivity(item, view);
+                MainActivity.this.m62lambda$bindRow$18$comdevicespooflabhooksMainActivity(item, view);
             }
         });
         edit.setOnClickListener(new View.OnClickListener() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda18
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m63lambda$bindRow$19$comdevicespooflabhooksMainActivity(item, def, view);
+                MainActivity.this.m63lambda$bindRow$19$comdevicespooflabhooksMainActivity(item, def, view);
             }
         });
         randomize.setOnClickListener(new View.OnClickListener() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda19
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.m64lambda$bindRow$20$comdevicespooflabhooksMainActivity(item, def, view);
+                MainActivity.this.m64lambda$bindRow$20$comdevicespooflabhooksMainActivity(item, def, view);
             }
         });
     }
@@ -844,7 +844,7 @@ public class MainActivity extends AppCompatActivity {
         new AlertDialog.Builder(this).setTitle(getString(R.string.edit_dialog_title, new Object[]{item.displayName})).setView(container).setPositiveButton(R.string.dialog_save, new DialogInterface.OnClickListener() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda22
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.m70lambda$showEditDialog$21$comdevicespooflabhooksMainActivity(item, def, input, dialogInterface, i);
+                MainActivity.this.m70lambda$showEditDialog$21$comdevicespooflabhooksMainActivity(item, def, input, dialogInterface, i);
             }
         }).setNegativeButton(R.string.dialog_cancel, (DialogInterface.OnClickListener) null).show();
     }
@@ -913,7 +913,7 @@ public class MainActivity extends AppCompatActivity {
             runOnUiThread(new Runnable() { // from class: com.devicespooflab.hooks.MainActivity$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.m65lambda$doPersist$22$comdevicespooflabhooksMainActivity(e);
+                    MainActivity.this.m65lambda$doPersist$22$comdevicespooflabhooksMainActivity(e);
                 }
             });
         }

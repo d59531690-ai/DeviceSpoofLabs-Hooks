@@ -71,7 +71,7 @@ public class MainHook implements IXposedHookLoadPackage {
             logInfo(verbose, "DeviceSpoofLab: Loading hooks for " + lpparam.packageName + " (config from " + ConfigManager.getLoadSource() + ")");
             final Runnable onBinderReady = new Runnable() { // from class: com.devicespooflab.hooks.MainHook.1
                 @Override // java.lang.Runnable
-                public void run() throws IllegalAccessException, NoSuchMethodException, InstantiationException, ClassNotFoundException, IOException, InvocationTargetException {
+                public void run() {
                     if (isOwnPackage) {
                         if (XposedServiceBridge.isServiceWritable()) {
                             ConfigManager.publishToRemotePreferences();
