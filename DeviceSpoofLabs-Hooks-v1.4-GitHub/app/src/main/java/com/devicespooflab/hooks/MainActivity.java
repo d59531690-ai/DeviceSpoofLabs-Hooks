@@ -183,7 +183,13 @@ public class MainActivity extends AppCompatActivity {
         wireFlagSwitch(R.id.display_spoof_switch, DISPLAY_SPOOF_PROPERTY, ConfigManager.isDisplaySpoofEnabled());
         wireFlagSwitch(R.id.native_props_switch, NATIVE_PROPS_PROPERTY, ConfigManager.isNativePropsEnabled());
         wireFlagSwitch(R.id.hide_accounts_switch, HIDE_ACCOUNTS_PROPERTY, ConfigManager.isHideAccountsEnabled());
-        wireFlagSwitch(R.id.verbose_switch, VERBOSE_PROPERTY, ConfigManager.isVerboseLoggingEnabled());
+        boolean verboseEnabled = false;
+        try {
+            verboseEnabled = ConfigManager.isVerboseLoggingEnabled();
+        } catch (Exception e) {
+            android.util.Log.w("DeviceSpoofLab", "Unable to read verbose logging setting", e);
+        }
+        wireFlagSwitch(R.id.verbose_switch, VERBOSE_PROPERTY, verboseEnabled);
         wireRandomizeAll();
         buildSections();
         this.selectAllSwitch = (MaterialSwitch) findViewById(R.id.select_all_switch);
@@ -919,8 +925,12 @@ public class MainActivity extends AppCompatActivity {
         }
         SharedPreferences prefs = getSharedPreferences("config", 0);
         SharedPreferences.Editor editor = prefs.edit();
-        for (Map.Entry<String, String> e2 : ConfigManager.getRawProperties().entrySet()) {
-            editor.putString(e2.getKey(), e2.getValue());
+        try {
+            for (Map.Entry<String, String> e2 : ConfigManager.getRawProperties().entrySet()) {
+                editor.putString(e2.getKey(), e2.getValue());
+            }
+        } catch (Exception e) {
+            android.util.Log.w("DeviceSpoofLab", "Unable to copy config properties", e);
         }
         editor.apply();
         makePrefsWorldReadable();

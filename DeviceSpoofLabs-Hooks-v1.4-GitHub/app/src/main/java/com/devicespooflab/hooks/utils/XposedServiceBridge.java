@@ -96,8 +96,8 @@ public final class XposedServiceBridge {
             }
             return;
         } catch (Throwable th) {
-          }
-        throw th;
+            Log.w(TAG, "XposedServiceBridge.init outer failure: " + th.getMessage(), th);
+        }
     }
 
     public static boolean isServiceAvailable() {
