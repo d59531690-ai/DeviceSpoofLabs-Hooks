@@ -97,7 +97,14 @@ public class NetworkHooks {
         try {
             XposedHelpers.findAndHookMethod(ba, "getName", new Object[]{new XC_MethodHook() { // from class: com.devicespooflab.hooks.hooks.NetworkHooks.6
                 protected void afterHookedMethod(XC_MethodHook.MethodHookParam param) {
-                    param.setResult(ConfigManager.getBluetoothName());
+                    try {
+                        String bluetoothName = ConfigManager.getBluetoothName();
+                        if (bluetoothName != null && !bluetoothName.isEmpty()) {
+                            param.setResult(bluetoothName);
+                        }
+                    } catch (Exception e) {
+                        logFail("BluetoothAdapter.getName config", e);
+                    }
                 }
             }});
         } catch (Throwable t2) {
