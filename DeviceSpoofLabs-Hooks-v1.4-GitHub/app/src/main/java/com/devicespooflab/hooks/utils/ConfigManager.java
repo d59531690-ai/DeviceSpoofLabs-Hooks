@@ -586,7 +586,7 @@ public class ConfigManager {
         return props == null ? null : props.get(key);
     }
 
-    private static boolean hasConfigValue(String key) throws IllegalAccessException, NoSuchMethodException, InstantiationException, ClassNotFoundException, IOException, InvocationTargetException {
+    private static boolean hasConfigValue(String key) {
         String value = getConfigValue(key);
         return (value == null || value.isEmpty()) ? false : true;
     }
@@ -730,7 +730,7 @@ public class ConfigManager {
         return out.toString();
     }
 
-    public static boolean isAbiSpoofSuppressed() throws IllegalAccessException, NoSuchMethodException, InstantiationException, ClassNotFoundException, IOException, InvocationTargetException {
+    public static boolean isAbiSpoofSuppressed() {
         try {
             boolean is64 = Process.is64Bit();
             String own = getConfigValue(is64 ? "ro.product.cpu.abilist64" : "ro.product.cpu.abilist32");
@@ -756,7 +756,7 @@ public class ConfigManager {
         return getBuildDateUtcSeconds();
     }
 
-    public static long getBuildDateUtcSeconds() throws IllegalAccessException, NoSuchMethodException, InstantiationException, ClassNotFoundException, IOException, InvocationTargetException {
+    public static long getBuildDateUtcSeconds() {
         if (!isIdentifierEnabled("build_id")) {
             return -1L;
         }
@@ -1122,7 +1122,7 @@ public class ConfigManager {
         return getConfigValue("ro.build.version.release");
     }
 
-    public static int getBuildVersionSdk() throws IllegalAccessException, NoSuchMethodException, InstantiationException, ClassNotFoundException, IOException, InvocationTargetException {
+    public static int getBuildVersionSdk() {
         String sdk = getConfigValue("ro.build.version.sdk");
         try {
             return Integer.parseInt(sdk);
@@ -1254,7 +1254,7 @@ public class ConfigManager {
         return propBoolDef("hooks.native_props", false);
     }
 
-    public static boolean isVerboseLoggingEnabled() throws IllegalAccessException, NoSuchMethodException, InstantiationException, ClassNotFoundException, IOException, InvocationTargetException {
+    public static boolean isVerboseLoggingEnabled() {
         return propBoolDef("debug.verbose", false);
     }
 
