@@ -69,13 +69,18 @@ public class ConfigManager {
     private static volatile String cachedEid = null;
     private static final String[] BUILD_STRING_KEYS = {"ro.build.id", "ro.build.display.id", "ro.product.build.id", "ro.build.version.incremental", "ro.product.build.version.incremental", "ro.build.description", "ro.build.fingerprint", "ro.product.build.fingerprint", "ro.system.build.fingerprint", "ro.system_ext.build.fingerprint", "ro.vendor.build.fingerprint", "ro.odm.build.fingerprint", "ro.bootimage.build.fingerprint", "ro.system_dlkm.build.fingerprint", "ro.vendor_dlkm.build.fingerprint"};
 
-    public static synchronized void init() throws IllegalAccessException, NoSuchMethodException, InstantiationException, ClassNotFoundException, IOException, InvocationTargetException {
+    public static synchronized void init() {
         if (allProperties != null) {
             return;
         }
         Map<String, String> loaded = readXSharedPreferences();
         if (loaded == null || loaded.isEmpty()) {
-            loaded = readConfigFile();
+            try {
+                loaded = readConfigFile();
+            } catch (IOException e) {
+                Log.w("DeviceSpoofLab", "Config file could not be read; using embedded defaults", e);
+                loaded = new HashMap<>();
+            }
         }
         fillFromDefaults(loaded);
         resetCaches();
@@ -572,13 +577,13 @@ public class ConfigManager {
         sb.append('\n');
     }
 
-    private static String getConfigValue(String key) throws IllegalAccessException, NoSuchMethodException, InstantiationException, ClassNotFoundException, IOException, InvocationTargetException {
+    private static String getConfigValue(String key) {
         Map<String, String> props = allProperties;
         if (props == null) {
             init();
             props = allProperties;
         }
-        return props.get(key);
+        return props == null ? null : props.get(key);
     }
 
     private static boolean hasConfigValue(String key) throws IllegalAccessException, NoSuchMethodException, InstantiationException, ClassNotFoundException, IOException, InvocationTargetException {
@@ -1617,19 +1622,24 @@ public class ConfigManager {
     public static synchronized void reload() {
         Map<String, String> loaded = readXSharedPreferences();
         if (loaded == null || loaded.isEmpty()) {
-            loaded = readConfigFile();
+            try {
+                loaded = readConfigFile();
+            } catch (IOException e) {
+                Log.w("DeviceSpoofLab", "Config reload failed; using embedded defaults", e);
+                loaded = new HashMap<>();
+            }
         }
         fillFromDefaults(loaded);
         resetCaches();
         allProperties = Collections.unmodifiableMap(new HashMap(loaded));
     }
 
-    private static String propStringDef(String key, String defaultValue) throws IllegalAccessException, NoSuchMethodException, InstantiationException, ClassNotFoundException, IOException, InvocationTargetException {
+    private static String propStringDef(String key, String defaultValue) {
         String v = getConfigValue(key);
         return (v == null || v.isEmpty()) ? defaultValue : v;
     }
 
-    private static int propIntDef(String key, int defaultValue) throws IllegalAccessException, NoSuchMethodException, InstantiationException, ClassNotFoundException, IOException, InvocationTargetException {
+    private static int propIntDef(String key, int defaultValue) {
         String v = getConfigValue(key);
         if (v == null || v.isEmpty()) {
             return defaultValue;
@@ -1641,7 +1651,7 @@ public class ConfigManager {
         }
     }
 
-    private static long propLongDef(String key, long defaultValue) throws IllegalAccessException, NoSuchMethodException, InstantiationException, ClassNotFoundException, IOException, InvocationTargetException {
+    private static long propLongDef(String key, long defaultValue) {
         String v = getConfigValue(key);
         if (v == null || v.isEmpty()) {
             return defaultValue;
@@ -1653,7 +1663,7 @@ public class ConfigManager {
         }
     }
 
-    private static boolean propBoolDef(String key, boolean defaultValue) throws IllegalAccessException, NoSuchMethodException, InstantiationException, ClassNotFoundException, IOException, InvocationTargetException {
+    private static boolean propBoolDef(String key, boolean defaultValue) {
         String v = getConfigValue(key);
         if (v == null || v.isEmpty()) {
             return defaultValue;
