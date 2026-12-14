@@ -79,7 +79,11 @@ public class MainHook implements IXposedHookLoadPackage {
                     } else {
                         boolean loaded = ConfigManager.loadFromRemotePreferences();
                         if (loaded) {
-                            MainHook.applyLoadedConfig(lpparam);
+                            try {
+                                MainHook.applyLoadedConfig(lpparam);
+                            } catch (Throwable t) {
+                                Log.w(MainHook.TAG, "Remote config hook refresh failed: " + t.getMessage());
+                            }
                         }
                         MainHook.installRemoteRefreshLoop(lpparam);
                         MainHook.logInfo(ConfigManager.isVerboseLoggingEnabled(), "DeviceSpoofLab: RemotePreferences load=" + loaded);
