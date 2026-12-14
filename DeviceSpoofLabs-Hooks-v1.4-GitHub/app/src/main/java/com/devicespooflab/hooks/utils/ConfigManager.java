@@ -87,7 +87,7 @@ public class ConfigManager {
         allProperties = Collections.unmodifiableMap(new HashMap(loaded));
     }
 
-    private static Map<String, String> readXSharedPreferences() throws IllegalAccessException, NoSuchMethodException, InstantiationException, ClassNotFoundException, InvocationTargetException {
+    private static Map<String, String> readXSharedPreferences() {
         Class<?> xprefsClass;
         try {
             ClassLoader bridgeLoader = XposedBridge.class.getClassLoader();
